@@ -27,7 +27,7 @@
   "dependencies": {
     "@keyv/redis": "6.2.0",
     "@neon/config": "^1.16.0",
-    "@neon/env": "^2.1.25",
+    "@neon/env": "^2.1.27",
     "@nestjs/cache-manager": "12.0.5",
     "@nestjs/common": "12.7.1",
     "@nestjs/config": "^12.1.1",
