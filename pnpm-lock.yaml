@@ -12,8 +12,8 @@ importers:
         specifier: 6.2.0
         version: 6.2.0(keyv@6.2.0)
       '@neon/config':
-        specifier: ^1.18.2
-        version: 1.18.2
+        specifier: ^1.19.0
+        version: 1.19.0
       '@neon/env':
         specifier: ^2.1.31
         version: 2.1.31
@@ -655,6 +655,10 @@ packages:
 
   '@neon/config@1.18.2':
     resolution: {integrity: sha512-IqkJNqI8E8P6e2Dnlg/81nSq2dlPe7oAy0v9Da20u3eTjB0PA7bV0MJXSavySPIAJLP40KmEzFGlumgsCHjyPg==}
+    engines: {node: '>=20.19.0'}
+
+  '@neon/config@1.19.0':
+    resolution: {integrity: sha512-zGQy1v77KR0P48LiBmIw1tMEM1+LTDs7vtPxegyHipxRyvyaSr6W52N0x9FbooAKYshyr4azXhwKerdd36hGTw==}
     engines: {node: '>=20.19.0'}
 
   '@neon/env@2.1.31':
@@ -3859,6 +3863,12 @@ snapshots:
     optional: true
 
   '@neon/config@1.18.2':
+    dependencies:
+      '@neon/sdk': 8.0.1
+      jiti: 2.7.0
+      zod: 4.6.7
+
+  '@neon/config@1.19.0':
     dependencies:
       '@neon/sdk': 8.0.1
       jiti: 2.7.0
