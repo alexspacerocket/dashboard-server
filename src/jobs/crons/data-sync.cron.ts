@@ -25,6 +25,18 @@ export class TasksService implements OnModuleInit, OnModuleDestroy {
   ) {}
 
   onModuleInit(): void {
+    const enableCronConfig = this.configService?.get<boolean | string>('ENABLE_CRON');
+    const enableCronRaw = enableCronConfig ?? process.env.ENABLE_CRON ?? true;
+    const isCronEnabled =
+      typeof enableCronRaw === 'boolean'
+        ? enableCronRaw
+        : String(enableCronRaw).trim().toLowerCase() !== 'false';
+
+    if (!isCronEnabled) {
+      this.logger.log('Built-in cron scheduling is disabled (ENABLE_CRON=false).');
+      return;
+    }
+
     const defaultCronSchedule =
       this.configService?.get<string>('STRIPE_SYNC_CRON') ??
       process.env.STRIPE_SYNC_CRON ??

@@ -1,6 +1,7 @@
 import 'reflect-metadata';
-import { plainToInstance } from 'class-transformer';
+import { plainToInstance, Transform } from 'class-transformer';
 import {
+  IsBoolean,
   IsEnum,
   IsInt,
   IsNotEmpty,
@@ -47,6 +48,21 @@ export class EnvironmentVariables {
   @IsString()
   @IsNotEmpty()
   STRIPE_SYNC_TIMEZONE: string = 'America/New_York';
+
+  @IsOptional()
+  @Transform(({ obj }: { obj: Record<string, unknown> }) => {
+    const raw = obj?.ENABLE_CRON;
+    if (raw === undefined) return true;
+    if (typeof raw === 'boolean') return raw;
+    if (typeof raw === 'string') {
+      const normalized = raw.trim().toLowerCase();
+      if (normalized === 'true') return true;
+      if (normalized === 'false') return false;
+    }
+    return raw;
+  })
+  @IsBoolean()
+  ENABLE_CRON: boolean = true;
 
   @IsOptional()
   @IsString()

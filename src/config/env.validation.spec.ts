@@ -16,6 +16,7 @@ describe('validateEnv', () => {
     expect(result.REDIS_PORT).toBe(6379);
     expect(result.STRIPE_SYNC_CRON).toBe('5 00 * * *');
     expect(result.STRIPE_SYNC_TIMEZONE).toBe('America/New_York');
+    expect(result.ENABLE_CRON).toBe(true);
     expect(result.THROTTLE_TTL_MS).toBe(60_000);
     expect(result.THROTTLE_LIMIT).toBe(100);
   });
@@ -65,6 +66,14 @@ describe('validateEnv', () => {
       'Invalid environment configuration',
     );
     expect(() => validateEnv({ ...baseEnv, THROTTLE_LIMIT: '0' })).toThrow(
+      'Invalid environment configuration',
+    );
+  });
+
+  it('parses ENABLE_CRON strictly from boolean strings', () => {
+    expect(validateEnv({ ...baseEnv, ENABLE_CRON: 'false' }).ENABLE_CRON).toBe(false);
+    expect(validateEnv({ ...baseEnv, ENABLE_CRON: 'true' }).ENABLE_CRON).toBe(true);
+    expect(() => validateEnv({ ...baseEnv, ENABLE_CRON: 'yes' })).toThrow(
       'Invalid environment configuration',
     );
   });
